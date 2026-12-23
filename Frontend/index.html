@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CCTV Control | Real-Time Monitoring</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+<body>
+
+<div class="app-shell" id="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <!-- LOGO DAN TOMBOL SIDEBAR -->
+        <div class="sidebar-header">
+
+            <a class="brand" href="/">
+
+                <!-- LOGO CCTV -->
+                <span class="brand-mark">
+                    <svg class="brand-icon" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <g transform="rotate(-12 12 10)">
+                            <rect x="3" y="6.5" width="15" height="7" rx="2"/>
+                            <rect x="18" y="8" width="2.5" height="4" rx=".8"/>
+                        </g>
+                        <circle cx="6.5" cy="10.5" r=".7" fill="currentColor" stroke="none"/>
+                        <path d="M4 15v6M4 18h4v-3"/>
+                    </svg>
+                </span>
+
+                <span class="brand-copy">
+                    <strong>CCTV CONTROL</strong>
+                    <small>Real-Time Monitoring</small>
+                </span>
+            </a>
+
+            <button
+                type="button"
+                class="sidebar-toggle"
+                id="sidebar-toggle"
+                aria-label="Tutup sidebar"
+                aria-expanded="true"
+                title="Tutup sidebar"
+            >
+                ‹
+            </button>
+
+        </div>
+
+
+        <!-- MENU NAVIGASI -->
+        <nav class="nav-menu" aria-label="Navigasi utama">
+
+            <a class="nav-link active" href="#dashboard" title="Dashboard">
+                <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <a class="nav-link" href="#camera-section" title="Live Camera">
+                <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3z"/></svg></span>
+                <span class="nav-text">Live Camera</span>
+            </a>
+
+            <a class="nav-link" href="#detection-section" title="AI Detection">
+                <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3"/><path d="M16 4h3a1 1 0 0 1 1 1v3"/><path d="M20 16v3a1 1 0 0 1-1 1h-3"/><path d="M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg></span>
+                <span class="nav-text">AI Detection</span>
+            </a>
+
+            <a class="nav-link" href="#activity" title="Activity Log">
+                <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+                <span class="nav-text">Activity Log</span>
+            </a>
+
+            <a class="nav-link" href="#settings" title="Settings">
+                <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span>
+                <span class="nav-text">Settings</span>
+            </a>
+
+        </nav>
+
+
+        <!-- SIDEBAR BOTTOM -->
+        <div class="sidebar-bottom">
+
+            <div class="security-card" id="security-card">
+
+                <span class="security-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+
+                <span class="security-copy">
+                    <b>SECURITY</b>
+                    <small id="security-text">Memeriksa status...</small>
+                </span>
+
+            </div>
+
+            <div class="sidebar-foot">
+                CCTV Monitoring System
+                <br>
+                <span>Dashboard v1.0</span>
+            </div>
+
+            <div class="sidebar-collab"
+                 title="Dinas Komunikasi dan Informatika Kota Bandung × Universitas Pendidikan Indonesia × Universitas Kebangsaan Republik Indonesia">
+                <small>Kolaborasi</small>
+                <strong>Diskominfo Kota Bandung</strong>
+                <span>× UPI × UKRI</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div class="mobile-brand">
+                <span class="brand-mark">
+                    <svg class="brand-icon" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <g transform="rotate(-12 12 10)">
+                            <rect x="3" y="6.5" width="15" height="7" rx="2"/>
+                            <rect x="18" y="8" width="2.5" height="4" rx=".8"/>
+                        </g>
+                        <circle cx="6.5" cy="10.5" r=".7" fill="currentColor" stroke="none"/>
+                        <path d="M4 15v6M4 18h4v-3"/>
+                    </svg>
+                </span>
+                <strong>CCTV CONTROL</strong>
+            </div>
+
+
+            <div class="page-heading">
+                <h1 id="page-title">Dashboard</h1>
+
+                <p id="page-subtitle">
+                    Pantau kondisi kamera dan aktivitas secara langsung.
+                </p>
+            </div>
+
+
+            <!-- HEADER KANAN -->
+            <div class="topbar-right">
+
+
+                <!-- STATUS SISTEM -->
+                <div class="system-status">
+                    <i></i>
+                    <span>System Online</span>
+                </div>
+
+
+                <!-- JAM DAN TANGGAL -->
+                <div class="date-time" id="current-date">
+                    Memuat waktu...
+                </div>
+
+
+                <!-- LONCENG NOTIFIKASI -->
+                <div class="notification-area">
+
+                    <button
+                        class="notification-button"
+                        id="notification-button"
+                        type="button"
+                        aria-label="Buka notifikasi"
+                        aria-expanded="false"
+                        title="Notifikasi"
+                    >
+
+                        <span class="bell-symbol">&#128276;</span>
+
+                        <span
+                            class="notification-badge"
+                            id="notification-badge"
+                            hidden
+                        >
+                            0
+                        </span>
+
+                    </button>
+
+
+                    <!-- DROPDOWN NOTIFIKASI -->
+                    <div
+                        class="notification-dropdown"
+                        id="notification-dropdown"
+                        hidden
+                    >
+
+                        <div class="notification-dropdown-header">
+
+                            <div>
+                                <strong>Notifikasi</strong>
+
+                                <small>
+                                    Aktivitas deteksi terbaru
+                                </small>
+                            </div>
+
+                            <button
+                                type="button"
+                                id="clear-notifications"
+                                class="clear-notifications"
+                            >
+                                Tandai dibaca
+                            </button>
+
+                        </div>
+
+                        <div
+                            class="notification-items"
+                            id="notification-items"
+                        >
+
+                            <div class="notification-empty">
+                                Belum ada notifikasi.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROFIL -->
+                <button
+                    class="profile-button"
+                    type="button"
+                    title="Profil pengguna"
+                    aria-label="Profil pengguna"
+                >
+                    U
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="view" id="view-dashboard">
+
+        <!-- STATISTIK -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+
+                <div class="stat-icon icon-camera">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <g transform="rotate(-12 12 10)">
+                            <rect x="3" y="6.5" width="15" height="7" rx="2"/>
+                            <rect x="18" y="8" width="2.5" height="4" rx=".8"/>
+                        </g>
+                        <circle cx="6.5" cy="10.5" r=".7" fill="currentColor" stroke="none"/>
+                        <path d="M4 15v6M4 18h4v-3"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <strong id="total-cameras">6</strong>
+                    <span>Total CCTV</span>
+                </div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-icon icon-online">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 9a15 15 0 0 1 20 0"/>
+                        <path d="M5 12.5a10 10 0 0 1 14 0"/>
+                        <path d="M8.5 16a5 5 0 0 1 7 0"/>
+                        <circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <strong id="online-cameras">5</strong>
+                    <span>Kamera Online</span>
+                </div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-icon icon-people">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="7" r="3.5"/>
+                        <path d="M5 21v-1a7 7 0 0 1 14 0v1"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <strong id="people-count">3</strong>
+                    <span>Orang Terdeteksi</span>
+                </div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-icon icon-vehicle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                        <circle cx="7" cy="17" r="2"/>
+                        <path d="M9 17h6"/>
+                        <circle cx="17" cy="17" r="2"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <strong id="vehicle-count">2</strong>
+                    <span>Kendaraan Terdeteksi</span>
+                </div>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- AREA KAMERA DAN NOTIFIKASI -->
+        <section class="monitor-layout" id="camera-section">
+
+
+            <!-- CAMERA AREA -->
+            <div class="camera-area">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Live Camera</h2>
+
+                        <p>
+                            Seluruh titik pemantauan CCTV
+                        </p>
+                    </div>
+
+                    <span class="live-label">
+                        <i></i>
+                        LIVE MONITORING
+                    </span>
+
+                </div>
+
+
+                <!-- GRID CCTV -->
+                <div class="camera-grid" id="camera-grid">
+
+                    {% for number in range(1, 7) %}
+
+                    <article class="camera-card">
+
+                        <div class="camera-head">
+
+                            <span class="channel-badge">{{ '%02d' % number }}</span>
+
+                            <div class="camera-info">
+                                <strong>CCTV {{ '%02d' % number }}</strong>
+                                <small>Memuat lokasi...</small>
+                            </div>
+
+                            <span class="camera-status">
+                                <span class="camera-status-dot"></span>
+                                <span class="camera-state">Connecting</span>
+                            </span>
+
+                        </div>
+
+                        <div class="camera-screen">
+
+                            <div class="no-stream">
+                                MENUNGGU STREAM CCTV
+                            </div>
+
+                        </div>
+
+                        <div class="camera-foot">
+                            <span>CH {{ '%02d' % number }}</span>
+                            <span>LIVE FEED</span>
+                        </div>
+
+                    </article>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+
+            <!-- KOLOM KANAN -->
+            <aside class="right-column">
+
+
+                <!-- REAL TIME ALERT -->
+                <section
+                    class="panel alert-panel"
+                    id="detection-section"
+                >
+
+                    <div class="panel-heading">
+
+                        <div class="heading-with-icon">
+
+                            <span class="heading-icon alert-icon">
+                                ♟
+                            </span>
+
+                            <div>
+                                <h2>Real-Time Alert</h2>
+
+                                <p>
+                                    Notifikasi deteksi terbaru
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <span
+                            class="count-badge"
+                            id="alert-count"
+                        >
+                            0
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="featured-alert"
+                        id="featured-alert"
+                    >
+
+                        <div class="alert-preview">
+
+                            <img class="alert-image" id="featured-image" alt="Cuplikan kamera saat deteksi" hidden>
+
+                            <span class="preview-tag">
+                                DETECTION
+                            </span>
+
+                            <span class="preview-crosshair">
+                                ＋
+                            </span>
+
+                        </div>
+
+
+                        <div class="alert-info">
+
+                            <strong id="featured-object">
+                                Belum ada deteksi
+                            </strong>
+
+                            <span id="featured-camera">
+                                Menunggu aktivitas kamera
+                            </span>
+
+                            <span id="featured-confidence">
+                                -
+                            </span>
+
+                            <span id="featured-time">
+                                -
+                            </span>
+
+                        </div>
+
+
+                        <button
+                            class="detail-button"
+                            id="open-alert"
+                            type="button"
+                        >
+                            Lihat Detail <span>→</span>
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="alert-list"
+                        id="alert-list"
+                    ></div>
+
+                </section>
+
+
+
+                <!-- OBJECT DETECTION -->
+                <section class="panel detection-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h2>Deteksi Objek</h2>
+
+                            <p>
+                                Total deteksi hari ini
+                            </p>
+                        </div>
+
+                        <span class="mini-label">
+                            TODAY
+                        </span>
+
+                    </div>
+
+
+                    <div class="chart-content">
+
+                        <div
+                            class="donut-chart"
+                            id="donut-chart"
+                        >
+
+                            <div class="donut-hole">
+
+                                <strong id="detection-total">
+                                    0
+                                </strong>
+
+                                <span>Total</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="chart-legend">
+
+                            <div>
+                                <i class="legend-person"></i>
+                                <span>Orang</span>
+                                <b id="legend-people">0%</b>
+                            </div>
+
+                            <div>
+                                <i class="legend-motor"></i>
+                                <span>Motor</span>
+                                <b id="legend-motor">0%</b>
+                            </div>
+
+                            <div>
+                                <i class="legend-car"></i>
+                                <span>Mobil</span>
+                                <b id="legend-car">0%</b>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </section>
+
+
+
+        <!-- ACTIVITY LOG -->
+        <section
+            class="panel activity-panel"
+            id="activity-section"
+        >
+
+            <div class="panel-heading activity-heading">
+
+                <div>
+                    <h2>Activity Log</h2>
+
+                    <p>
+                        5 aktivitas terbaru kamera dan deteksi objek
+                    </p>
+                </div>
+
+                <a class="archive-label" href="#activity">Lihat semua aktivitas →</a>
+
+            </div>
+
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Waktu</th>
+                            <th>Kamera</th>
+                            <th>Aktivitas</th>
+                            <th>Objek</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="activity-body">
+
+                        <tr>
+                            <td colspan="5" class="empty-row">
+                                Memuat aktivitas...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        </div>
+
+
+
+        <!-- TAMPILAN ACTIVITY LOG (semua riwayat) -->
+        <div class="view" id="view-activity" hidden>
+
+            <section class="panel activity-panel full-log">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h2>Semua Aktivitas</h2>
+                        <p>Diperbarui otomatis setiap 5 detik</p>
+                    </div>
+
+                    <div class="panel-actions">
+
+                        <span class="archive-label" id="log-total">0 aktivitas</span>
+
+                        <button type="button" class="back-link" id="back-to-dashboard">
+                            ← Kembali ke Dashboard
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="filter-bar">
+
+                    <select id="filter-camera" aria-label="Filter kamera">
+                        <option value="">Semua kamera</option>
+                    </select>
+
+                    <select id="filter-status" aria-label="Filter status">
+                        <option value="">Semua status</option>
+                        <option value="Terdeteksi">Terdeteksi</option>
+                        <option value="Perhatian">Perhatian</option>
+                    </select>
+
+                    <input
+                        type="search"
+                        id="filter-search"
+                        placeholder="Cari aktivitas atau objek..."
+                        aria-label="Cari aktivitas"
+                    >
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Waktu</th>
+                                <th>Kamera</th>
+                                <th>Aktivitas</th>
+                                <th>Objek</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="log-body">
+                            <tr>
+                                <td colspan="6" class="empty-row">
+                                    Memuat aktivitas...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="pagination">
+
+                    <span id="page-info">-</span>
+
+                    <div class="pagination-buttons">
+                        <button type="button" id="prev-page">‹ Sebelumnya</button>
+                        <button type="button" id="next-page">Berikutnya ›</button>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+
+        <!-- TAMPILAN PENGATURAN -->
+        <div class="view" id="view-settings" hidden>
+
+            <section class="panel settings-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                    </div>
+
+                    <button type="button" class="back-link" id="back-from-settings">
+                        ← Kembali ke Dashboard
+                    </button>
+
+                </div>
+
+                <div class="settings-list">
+
+                    <!-- POP-UP ALERT -->
+                    <div class="setting-row">
+
+                        <div class="setting-text">
+                            <strong>Pop-up alert</strong>
+                            <p>
+                                Tampilkan notifikasi pop-up setiap ada deteksi baru. Jika dinonaktifkan, deteksi tetap tersimpan di Lonceng, Real-Time Alert, dan Activity Log."
+                            </p>
+                        </div>
+
+                        <div class="setting-control">
+
+                            <span class="setting-state" id="toast-state">Aktif</span>
+
+                            <label class="switch">
+                                <input
+                                    type="checkbox"
+                                    id="toast-toggle"
+                                    role="switch"
+                                    aria-label="Aktifkan pop-up alert"
+                                    checked
+                                >
+                                <span class="switch-track"></span>
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                <p class="settings-note">
+                    Pengaturan disimpan di browser ini, jadi tetap berlaku
+                    setelah halaman dimuat ulang.
+                </p>
+
+            </section>
+
+        </div>
+
+
+
+        <!-- FOOTER -->
+        <footer class="page-footer">
+
+            CCTV Monitoring System
+            <span>•</span>
+            Data diperbarui otomatis setiap 5 detik
+
+
+            <p class="footer-credit">
+                Kolaborasi Dinas Komunikasi dan Informatika Kota Bandung
+                <span>×</span>
+                Universitas Pendidikan Indonesia (UPI)
+                <span>×</span>
+                Universitas Kebangsaan Republik Indonesia (UKRI)
+            </p>
+
+            <p class="footer-author">
+                Created by
+                <strong>Amanda Rahmadani Sanjaya</strong>
+                <span>·</span>
+                <strong>Siti Zulfia Nurrafie</strong>
+                <span>·</span>
+                <strong>Amanda Diah Pitaloka Cita Resmi</strong>
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+
+<!-- TOAST NOTIFICATION -->
+<div
+    class="toast-container"
+    id="toast-container"
+    aria-live="polite"
+    aria-atomic="false"
+></div>
+
+
+
+<!-- LIBRARY HLS -->
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+<!-- DASHBOARD JAVASCRIPT -->
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+
+</body>
+</html>
